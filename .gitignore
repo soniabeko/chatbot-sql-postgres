@@ -7,3 +7,4 @@ __pycache__/
 
 # Config locale
 .env
+vanna_stable_env/
