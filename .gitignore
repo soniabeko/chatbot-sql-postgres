@@ -1,0 +1,9 @@
+# Ignorer l'environnement virtuel
+vanna_stable_env/
+
+# Fichiers Python inutiles
+__pycache__/
+*.pyc
+
+# Config locale
+.env
