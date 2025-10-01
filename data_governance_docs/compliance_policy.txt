@@ -1,0 +1,5 @@
+# Politique de Conformité (RGPD et Données Financières)
+
+Données Personnelles (RGPD) : Le champ CustomerID est considéré comme un pseudonyme et doit être traité comme une donnée personnelle. Sa manipulation est limitée au département d'analyse de risque.
+Conservation : Les données financières (TransactionAmount) doivent être conservées pendant 7 ans minimum à des fins d'audit fiscal.
+Règle d'accès : Seuls les utilisateurs avec le rôle 'Data Steward' ont un accès direct aux tables source. Les analystes utilisent uniquement des vues anonymisées.

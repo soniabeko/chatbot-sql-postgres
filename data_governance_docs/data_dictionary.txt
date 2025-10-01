@@ -1,0 +1,11 @@
+# Dictionnaire de Données - Domaine Client
+
+CustomerID : Identifiant unique et anonymisé du client au niveau global de l'entreprise. C'est la clé primaire pour toutes les jointures inter-domaines.
+AccountCreationDate : Date à laquelle le compte client a été créé dans le système central. Doit être non nul.
+TransactionAmount : Montant de la dernière transaction en devise locale. Doit être positif.
+DataLineage : Est dérivé de la table 'crm.clients_master' et enrichi par 'transactions.daily_feed'.
+
+# Règles de Qualité des Données (DQC)
+
+Règle DQC-101 (Client ID) : CustomerID doit toujours avoir une longueur de 10 caractères alphanumériques. Les valeurs NULL sont interdites.
+Règle DQC-205 (Date) : AccountCreationDate ne peut pas être une date future et doit être antérieure à la date de la première transaction.
