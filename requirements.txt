@@ -1,0 +1,19 @@
+# Dépendances principales pour le Chatbot de Gouvernance des Données
+
+# Framework RAG et LLM
+langchain>=0.1.0
+langchain-community>=0.0.20
+
+# Base vectorielle et embeddings
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+
+# Interface web
+gradio>=4.0.0
+
+# Modèles Hugging Face (optionnel - pour governance_bot_huggingface.py)
+transformers>=4.30.0
+torch>=2.0.0
+
+# Utilitaires
+numpy>=1.24.0
