@@ -3,7 +3,8 @@ import os
 from langchain_community.document_loaders import TextLoader
 from langchain_community.vectorstores import Chroma
 # Importations modifiées pour les embeddings locaux :
-from langchain_openai import ChatOpenAI # On garde seulement le modèle de CHAT (pour la réponse)
+# from langchain_openai import ChatOpenAI # DÉSACTIVÉ: Nécessite un crédit OpenAI
+from langchain_community.llms import Ollama # NOUVEAU: Modèle local gratuit
 from langchain_community.embeddings import SentenceTransformerEmbeddings # NOUVEAU: Modèle local
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain.chains import RetrievalQA
@@ -18,8 +19,8 @@ DOC_DIR = "data_governance_docs"
 # 1. INITIALISATION DES COMPOSANTS IA
 # -------------------------------------------------------
 
-# Le cerveau qui génère la réponse (Nécessite la clé OPENAI_API_KEY)
-llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0.1)
+# Le cerveau qui génère la réponse (Modèle LOCAL via Ollama - GRATUIT)
+llm = Ollama(model="llama3.2", temperature=0.1)
 
 # Le modèle qui convertit le texte en nombres pour la recherche (Modèle local)
 embeddings = SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2")
@@ -101,10 +102,9 @@ def create_rag_chain(retriever):
 # =======================================================
 
 def main():
-    if "OPENAI_API_KEY" not in os.environ:
-        print("Erreur : La variable d'environnement OPENAI_API_KEY n'est pas définie.")
-        print("Veuillez définir la clé même pour le modèle de chat. Ex: $env:OPENAI_API_KEY=\"VOTRE_CLE\"")
-        return
+    # Plus besoin de clé OpenAI avec Ollama !
+    print("ℹ️  Utilisation d'Ollama (modèle local gratuit). Assurez-vous qu'Ollama est installé et que le modèle 'llama3.2' est téléchargé.")
+    print("   Installation: https://ollama.ai/download puis 'ollama pull llama3.2'")
 
     # 1. Préparation des données
     docs = load_and_split_docs()

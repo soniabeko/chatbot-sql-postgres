@@ -2,14 +2,15 @@ import gradio as gr
 import os
 # Importez les fonctions clés de votre script governance_bot
 from governance_bot import create_retriever, create_rag_chain, load_and_split_docs
-from langchain_openai import ChatOpenAI
+# from langchain_openai import ChatOpenAI # DÉSACTIVÉ: Nécessite un crédit OpenAI
+from langchain_community.llms import Ollama # NOUVEAU: Modèle local gratuit
 from langchain_community.embeddings import SentenceTransformerEmbeddings
 
 # --- INITIALISATION ET CHARGEMENT DU MODÈLE ---
 
 # Initialisation du LLM (Le cerveau de la réponse)
-# Ceci échouera si le quota est épuisé, comme précédemment
-llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0.1)
+# Utilisation d'Ollama - Modèle local GRATUIT
+llm = Ollama(model="llama3.2", temperature=0.1)
 
 # Initialisation des embeddings locaux
 embeddings = SentenceTransformerEmbeddings(model_name="all-MiniLM-L6-v2")
@@ -47,9 +48,9 @@ def chat_interface(user_query):
         return response_text + sources
 
     except Exception as e:
-        # Gestion de l'erreur de quota (très probable ici)
-        if "429" in str(e) or "insufficient_quota" in str(e):
-            return "❌ **ERREUR DE CONNEXION OPENAI (Quota Épuisé)** : Veuillez vérifier votre facturation OpenAI pour que l'IA puisse générer la réponse."
+        # Gestion des erreurs
+        if "llama" in str(e).lower() or "ollama" in str(e).lower():
+            return "❌ **ERREUR OLLAMA** : Assurez-vous qu'Ollama est installé et que le modèle 'llama3.2' est téléchargé. Installation: https://ollama.ai/download puis 'ollama pull llama3.2'"
         return f"Une erreur inattendue est survenue : {e}"
 
 # --- CRÉATION DE L'INTERFACE WEB AVEC GRADIO ---
